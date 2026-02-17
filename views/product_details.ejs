@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail-item {
+            background: #f8f9fc;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-item h4 {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .detail-item p {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .actions {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .edit-btn {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background-color: #5a67d8;
+        }
+
+        .delete-btn {
+            background-color: #e74a3b;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Product Details</h2>
+
+    <div class="details-grid">
+
+        <div class="detail-item">
+            <h4>Product Name</h4>
+            <p><%- data.p_name%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Product Code</h4>
+            <p><%- data.p_code%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Category</h4>
+            <p><%- data.p_category%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Brand</h4>
+            <p><%- data.p_brand%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Price</h4>
+            <p>$<%-data.p_price%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Discount</h4>
+            <p><%- data.p_dis%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Stock Quantity</h4>
+            <p><%- data.p_stock_qual%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>SKU</h4>
+            <!-- <p>SM-WH-150</p> -->
+             <p><%- data.p_sku%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Weight</h4>
+            <p><%- data.p_weight%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Color</h4>
+            <p><%- data.color%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Size</h4>
+            <p><%- data.p_size%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Material</h4>
+            <p><%- data.p_material%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Supplier Name</h4>
+            <p><%- data.p_sup_name%></p>
+        </div>
+
+        <div class="detail-item">
+            <h4>Manufacturing Date</h4>
+            <p><%- data.p_man_date%></p>
+        </div>
+
+        <div class="detail-item full-width">
+            <h4>Product Description</h4>
+            <p>
+                <!-- High-quality wireless headphones with noise cancellation, 
+                20-hour battery life, and superior sound performance. -->
+                <%- data.p_description%>
+            </p>
+        </div>
+
+    </div>
+
+    <div class="actions">
+        <!-- <button class="btn edit-btn">Edit</button> -->
+         <a href="/">Add More</a>
+       
+    </div>
+
+</div>
+
+</body>
+</html>
